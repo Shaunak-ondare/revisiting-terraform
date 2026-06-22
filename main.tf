@@ -49,3 +49,4 @@ module "ec2" {
 
   key_name           = "shaunak-key"
 }
+
