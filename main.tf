@@ -50,3 +50,34 @@ module "ec2" {
   key_name           = "shaunak-key"
 }
 
+module "vpc" {
+  source = "./modules/vpc"
+
+  project_name        = "revision"
+  vpc_cidr            = "10.0.0.0/16"
+
+  public_subnet_cidrs = ["10.0.1.0/24","10.0.2.0/24"]
+  private_subnet_cidrs = ["10.0.11.0/24","10.0.12.0/24"]
+
+  availability_zones = ["ap-south-1a","ap-south-1b"]
+}
+
+module "iam" {
+  source = "./modules/iam"
+
+  role_name   = "ec2-role"
+  policy_name = "s3-admin-policy"
+}
+
+module "rds" {
+  source = "./modules/rds"
+
+  db_identifier     = "postgres-db"
+  db_name           = "appdb"
+  db_username       = "postgres"
+  db_password       = var.db_password
+
+  vpc_id            = module.vpc.vpc_id
+  private_subnet_ids = module.vpc.private_subnet_ids
+}
+

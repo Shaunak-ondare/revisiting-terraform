@@ -11,3 +11,7 @@ variable "instance_name" {
   description = "to specify the name of the instance"
   type        = string
 }
+variable "db_password" {
+  description = "db password"
+  type = string
+}
